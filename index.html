@@ -1,12 +1,662 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Halaman Utama</title>
-</head>
-<body>
-  <h1>Halo</h1>
-  <p>Ini adalah halaman index.html</p>
-</body>
-</html>
+<div class="dsi-wrap" id="dsi-root">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300..800&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+@property --ph { syntax: '<number>'; inherits: true; initial-value: 14; }
+.dsi-wrap {
+  --bg: #eceff5;
+  --surface: #f7f9fc;
+  --ink: #14203a;
+  --muted: #56627f;
+  --line: #cdd5e5;
+  --sat: 62%;
+  --lit: 37%;
+  --glow: .17;
+  --red: #c4161c;
+  --f-display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --f-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'DM Mono', ui-monospace, Menlo, Consolas, monospace;}
+.dsi-wrap, .dsi-wrap *, .dsi-wrap *::before, .dsi-wrap *::after { box-sizing: border-box;}
+.dsi-wrap {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  padding: 28px 20px 44px; border-radius: 10px;}
+.dsi-wrap .wrap { max-width: 1180px; margin-inline: auto;}
+.dsi-wrap button { font: inherit;}
+.dsi-wrap :focus-visible { outline: 2px solid hsl(var(--ph, 14) var(--sat) var(--lit)); outline-offset: 3px;}
+.dsi-wrap .mast { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 22px;}
+.dsi-wrap .mast > div { min-width: 0;}
+.dsi-wrap .eyebrow { margin: 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted);}
+.dsi-wrap h1 { margin: 8px 0 0; font: 700 clamp(28px, 4.6vw, 52px)/1.02 var(--f-display); letter-spacing: -.03em; text-wrap: balance;}
+.dsi-wrap .sub { margin: 6px 0 0; font: 400 clamp(16px, 2vw, 21px)/1.3 var(--f-display); color: var(--muted);}
+.dsi-wrap .by { margin: 0; max-width: 34ch; font-size: 13px; line-height: 1.5; color: var(--muted);}
+.dsi-wrap .show { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); transition: --ph 1.4s ease;}
+@media (min-width: 960px) {
+.dsi-wrap .show { grid-template-columns: minmax(0, 1fr) 410px; align-items: stretch; height: clamp(580px, 82vh, 700px);}
+.dsi-wrap .panel { height: 100%; overflow-y: auto; padding-right: 8px; scrollbar-width: thin;}
+}
+.dsi-wrap .stage {
+  position: relative; overflow: hidden; min-width: 0;
+  height: clamp(430px, 118vw, 540px);
+  border: 1px solid var(--line); border-radius: 6px;
+  background:
+    radial-gradient(62% 72% at 50% 48%, hsl(var(--ph) var(--sat) var(--lit) / var(--glow)), transparent 72%),
+    radial-gradient(42% 52% at 10% 96%, hsl(calc(var(--ph) + 45) var(--sat) var(--lit) / calc(var(--glow) * .7)), transparent 72%),
+    var(--surface);}
+@media (min-width: 960px) {
+.dsi-wrap .stage { height: 100%;}
+}
+.dsi-wrap .numeral {
+  position: absolute; right: 2%; bottom: -7%;
+  font: 800 clamp(230px, 34vw, 430px)/.8 var(--f-display); letter-spacing: -.05em;
+  color: hsl(var(--ph) var(--sat) var(--lit) / .075);
+  pointer-events: none; user-select: none;
+  transition: opacity .35s ease, transform .7s ease;}
+.dsi-wrap .numeral.swap { opacity: 0; transform: translateY(28px);}
+.dsi-wrap .layer { position: absolute; inset: 0;}
+.dsi-wrap .nd {
+  position: absolute; left: 0; top: 0;
+  transform: translate(-50%, -50%);
+  opacity: var(--o, 1);
+  will-change: translate, scale, opacity;
+  transition: translate 1.25s cubic-bezier(.22, .8, .2, 1), scale .9s cubic-bezier(.22, .8, .2, 1),
+    opacity .8s ease, color 1s ease, font-size 1.25s ease, font-weight 1.25s ease,
+    width 1s ease, height 1s ease, border-radius 1.2s ease, background 1s ease, border-color 1s ease;}
+.dsi-wrap .nd.dim { --o: .22;}
+.dsi-wrap .nd.pre, .dsi-wrap .nd.gone { scale: .6; opacity: 0;}
+.dsi-wrap .nd.hot { scale: 1.07;}
+.dsi-wrap .nt .nd { transition: none !important;}
+.dsi-wrap .w { font-family: var(--f-display); line-height: 1.05; white-space: nowrap; letter-spacing: -.012em;}
+.dsi-wrap .w1 { font-weight: 380; color: color-mix(in oklab, hsl(var(--nh) var(--sat) var(--lit)) 28%, var(--muted));}
+.dsi-wrap .w2 { font-weight: 450; color: color-mix(in oklab, hsl(var(--nh) var(--sat) var(--lit)) 34%, var(--muted));}
+.dsi-wrap .w3 { font-weight: 570; color: var(--ink);}
+.dsi-wrap .w4 { font-weight: 660; color: hsl(var(--nh) var(--sat) var(--lit));}
+.dsi-wrap .w5 { font-weight: 770; letter-spacing: -.03em; color: hsl(var(--nh) var(--sat) var(--lit));}
+.dsi-wrap .ic {
+  display: grid; place-items: center;
+  color: hsl(var(--nh) var(--sat) var(--lit));
+  background: hsl(var(--nh) var(--sat) var(--lit) / .13);
+  border: 1px solid hsl(var(--nh) var(--sat) var(--lit) / .42);
+  border-radius: var(--r, 50%);}
+.dsi-wrap .ic svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;}
+.dsi-wrap .ic .b {
+  position: absolute; right: -3px; bottom: -3px;
+  font: 500 10px/1 var(--f-mono); padding: 3px 6px; border-radius: 99px;
+  background: var(--bg); color: var(--ink); border: 1px solid hsl(var(--nh) var(--sat) var(--lit) / .6);}
+.dsi-wrap .ic.act { scale: 1.16;}
+.dsi-wrap .ic.act::after {
+  content: ""; position: absolute; inset: -5px; border-radius: inherit;
+  border: 1.5px solid currentColor; animation: dsi-ring 1.5s ease-out infinite;}
+@keyframes dsi-ring { from { opacity: .75; transform: scale(.94); } to { opacity: 0; transform: scale(1.3); } }
+.dsi-wrap .panel { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0;}
+.dsi-wrap .pbody { display: flex; flex-direction: column; gap: 14px; transition: opacity .24s ease, transform .24s ease;}
+.dsi-wrap .pbody.swap { opacity: 0; transform: translateY(8px);}
+.dsi-wrap .panel .eyebrow { color: hsl(var(--ph) var(--sat) var(--lit));}
+.dsi-wrap .panel h2 { margin: 0; font: 700 clamp(22px, 2.4vw, 27px)/1.1 var(--f-display); letter-spacing: -.02em; text-wrap: balance;}
+.dsi-wrap .panel p { margin: 0; max-width: 46ch; color: var(--muted); line-height: 1.55;}
+.dsi-wrap .chapters { list-style: none; margin: 8px 0 0; padding: 0;}
+.dsi-wrap .chapters li + li button { border-top: 0;}
+.dsi-wrap .chapters button {
+  display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px; align-items: baseline; width: 100%;
+  padding: 9px 0; text-align: left; cursor: pointer;
+  background: none; border: 0; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; line-height: 1.35; transition: color .4s ease;}
+.dsi-wrap .chapters .ct { display: block; min-width: 0;}
+.dsi-wrap .chapters .ct b { display: block; font-weight: 600; font-size: 13.5px; line-height: 1.3;}
+.dsi-wrap .chapters .ct i { display: block; margin-top: 3px; font-style: normal; font-size: 12px; line-height: 1.35; color: var(--muted);}
+.dsi-wrap .chapters .ct small { display: block; margin-top: 3px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .04em; color: hsl(var(--ph) var(--sat) var(--lit));}
+.dsi-wrap .chapters .sub button { padding-top: 2px; border-top: 0;}
+.dsi-wrap .chapters .sub .ct b { font-weight: 500;}
+.dsi-wrap .chapters .ct b { color: var(--ink); opacity: .5; font-weight: 500; transition: opacity .4s ease, color .4s ease;}
+.dsi-wrap .chapters .ct i { opacity: .5; transition: opacity .4s ease;}
+.dsi-wrap .chapters button.on .ct b { color: var(--red); opacity: 1; font-weight: 800;}
+.dsi-wrap .chapters button.on .ct i { opacity: .9;}
+.dsi-wrap .chapters button.on .num { color: var(--red);}
+.dsi-wrap .chapters li:last-child button { border-bottom: 1px solid var(--line);}
+.dsi-wrap .chapters .num { font: 500 12px/1 var(--f-mono); letter-spacing: .04em;}
+.dsi-wrap .chapters button.on { color: var(--ink);}
+.dsi-wrap .chapters button.on .num { color: hsl(var(--ph) var(--sat) var(--lit));}
+.dsi-wrap .chapters button.on .ct i { color: var(--muted);}
+.dsi-wrap .dock { display: flex; align-items: flex-end; gap: 14px; margin-top: 20px;}
+.dsi-wrap .tport { display: flex; gap: 6px; flex: none; padding-bottom: 2px;}
+.dsi-wrap .tb {
+  width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink);}
+.dsi-wrap .tb:hover { border-color: var(--muted);}
+.dsi-wrap .tb svg { width: 16px; height: 16px; fill: currentColor;}
+.dsi-wrap .segs { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;}
+.dsi-wrap .seg { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--muted); min-width: 0;}
+.dsi-wrap .seg .bar { display: block; height: 3px; background: var(--line); position: relative; overflow: hidden; margin-bottom: 8px;}
+.dsi-wrap .seg .bar i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: hsl(var(--sh) var(--sat) var(--lit));}
+.dsi-wrap .seg .lb { display: block; font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;}
+.dsi-wrap .seg .l, .dsi-wrap .seg .nm { display: none;}
+.dsi-wrap .seg .nm { margin-top: 3px; font: 400 12px/1.2 var(--f-body); letter-spacing: 0; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.dsi-wrap .seg[aria-current="true"] { color: var(--ink);}
+@media (min-width: 720px) {
+.dsi-wrap .seg .s { display: none;}
+.dsi-wrap .seg .l, .dsi-wrap .seg .nm { display: block;}
+}
+.dsi-wrap .note { margin: 18px 0 0; max-width: 70ch; font-size: 13px; line-height: 1.55; color: var(--muted);}
+@media (prefers-reduced-motion: reduce) {
+.dsi-wrap .nd { transition-duration: .01s !important; transition-delay: 0s !important;}
+.dsi-wrap .ic.act::after { animation: none;}
+.dsi-wrap .show { transition: none;}
+}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <p class="eyebrow">Edited volume &#xB7; word and image cloud</p>
+      <h1>Navigating Digital Challenges in Indonesia</h1>
+      <p class="sub">Innovation for Societal Well-Being</p>
+    </div>
+    <p class="by">Edited by Trina Fizzanty, Ikbal Maulana,<br> Amalia E. Maulana and Chamindika Weerakoon</p>
+  </header>
+
+  <section class="show" id="show">
+    <div class="stage" id="stage" role="img" aria-label="Animated cloud of words and icons for the current part of the book">
+      <div class="numeral" id="numeral" aria-hidden="true">0</div>
+      <div class="layer" id="layer" aria-hidden="true"></div>
+      <span class="nd w w3" id="probe" aria-hidden="true" style="visibility:hidden;left:-9999px;transition:none"></span>
+    </div>
+    <aside class="panel" id="panel">
+      <div class="pbody" id="pbody">
+        <p class="eyebrow" id="p-eyebrow"></p>
+        <h2 id="p-title"></h2>
+        <p id="p-sum"></p>
+        <ol class="chapters" id="p-list"></ol>
+      </div>
+    </aside>
+  </section>
+
+  <div class="dock">
+    <div class="tport">
+      <button class="tb" id="b-prev" type="button" aria-label="Previous part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+      <button class="tb" id="b-play" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true" id="ico-play"></svg></button>
+      <button class="tb" id="b-next" type="button" aria-label="Next part"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+    </div>
+    <div class="segs" id="segs"></div>
+  </div>
+
+  <p class="note">The cloud is built from the Prologue's summary of each chapter. Every pulse marks one chapter: its icon rises and its words stay bright while the rest of the cloud dims. Words that appear in more than one part travel to their new place instead of vanishing.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ICONS = {
+    bars: [["path",{"d":"M7 7v34h34"}],["rect",{"x":"13","y":"12","width":"6","height":"29"}],["rect",{"x":"23","y":"21","width":"6","height":"20"}],["rect",{"x":"33","y":"31","width":"6","height":"10"}]],
+    book: [["path",{"d":"M6 10c7-2 13-1 18 3v28c-5-4-11-5-18-3zM42 10c-7-2-13-1-18 3v28c5-4 11-5 18-3z"}]],
+    pulse: [["path",{"d":"M24 40S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 22-17 22z"}],["path",{"d":"M13 25h7l3-6 4 11 3-5h5"}]],
+    wave: [["path",{"d":"M4 16c5-6 9-6 14 0s9 6 14 0 9-6 12 0M4 26c5-6 9-6 14 0s9 6 14 0 9-6 12 0M4 36c5-6 9-6 14 0s9 6 14 0 9-6 12 0"}]],
+    signal: [["path",{"d":"M9 40v-6M19 40V26M29 40V18","stroke-width":"3.4"}],["path",{"d":"M39 40V8","stroke-width":"3.4","stroke-dasharray":"2 5"}]],
+    people: [["circle",{"cx":"24","cy":"15","r":"6"}],["path",{"d":"M13 41c0-8 5-13 11-13s11 5 11 13"}],["circle",{"cx":"8","cy":"22","r":"3.5"}],["circle",{"cx":"40","cy":"22","r":"3.5"}],["path",{"d":"M3 38c0-5 2-8 5-8M45 38c0-5-2-8-5-8"}]],
+    network: [["circle",{"cx":"24","cy":"24","r":"4.5"}],["circle",{"cx":"10","cy":"12","r":"3"}],["circle",{"cx":"38","cy":"10","r":"3"}],["circle",{"cx":"40","cy":"35","r":"3"}],["circle",{"cx":"11","cy":"38","r":"3"}],["path",{"d":"M20.5 21.5 12 14M27.5 21 36 12M28 27l9.5 6M20.5 27.5 13 36"}]],
+    heart: [["path",{"d":"M22 38S6 29 6 18a8.5 8.5 0 0 1 16-4 8.5 8.5 0 0 1 16 4c0 11-16 20-16 20z"}],["circle",{"cx":"38","cy":"37","r":"6"}],["path",{"d":"M38 34v6"}]],
+    sprout: [["path",{"d":"M24 42V24"}],["path",{"d":"M24 29c0-8-6-12-14-12 0 8 5 12 14 12z"}],["path",{"d":"M24 24c0-7 5-11 13-11 0 7-5 11-13 11z"}]],
+    venn: [["circle",{"cx":"18","cy":"29","r":"10"}],["circle",{"cx":"30","cy":"29","r":"10"}],["circle",{"cx":"24","cy":"18","r":"10"}]],
+    hut: [["path",{"d":"M5 41V27L18 17l13 10v14z"}],["path",{"d":"M14 41v-9h8v9"}],["path",{"d":"M36 27s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"}],["circle",{"cx":"36","cy":"15","r":"2.5"}]],
+    hex: [["polygon",{"points":"24,6.5 31.4,10.75 31.4,19.25 24,23.5 16.6,19.25 16.6,10.75","transform":"translate(0 3)"}],["polygon",{"points":"16.65,19.25 24,23.5 24,32 16.65,36.25 9.3,32 9.3,23.5","transform":"translate(0 3)"}],["polygon",{"points":"31.35,19.25 38.7,23.5 38.7,32 31.35,36.25 24,32 24,23.5","transform":"translate(0 3)"}]],
+    city: [["path",{"d":"M6 42V18h12v24M18 42V8h14v34M32 42V22h10v20M4 42h40"}],["path",{"d":"M23 15h4M23 22h4M23 29h4"}]],
+    field: [["path",{"d":"M4 41c8-6 32-6 40 0M6 35c8-5 28-5 36 0"}],["path",{"d":"M22 30V19"}],["path",{"d":"M22 22c0-5-4-7-8-7 0 5 3 7 8 7z"}],["path",{"d":"M22 19c0-4 3-6 7-6 0 4-3 6-7 6z"}],["path",{"d":"M33 15a6 6 0 0 1 6 6M33 9a12 12 0 0 1 12 12"}]],
+    chip: [["rect",{"x":"12","y":"12","width":"24","height":"24","rx":"4"}],["path",{"d":"M19 4v8M29 4v8M19 36v8M29 36v8M4 19h8M4 29h8M36 19h8M36 29h8"}],["path",{"d":"M24 18l1.8 4.2L30 24l-4.2 1.8L24 30l-1.8-4.2L18 24l4.2-1.8z"}]],
+    bin: [["path",{"d":"M12 14h24l-2 28H14z"}],["path",{"d":"M8 14h32M19 14V9h10v5"}],["path",{"d":"M24 37c-5-1-7-5-6-10 5 0 8 3 6 10z"}]],
+    gunungan: [["path",{"d":"M24 5c10 8 15 18 15 28 0 6-6 10-15 10S9 39 9 33C9 23 14 13 24 5z"}],["path",{"d":"M24 14v26M24 22c-5 0-8 3-8 7M24 22c5 0 8 3 8 7M24 30c-3 0-5 2-5 5M24 30c3 0 5 2 5 5"}]],
+    pinwave: [["path",{"d":"M20 41s-11-9-11-19a11 11 0 0 1 22 0c0 10-11 19-11 19z"}],["circle",{"cx":"20","cy":"22","r":"4"}],["path",{"d":"M36 15a10 10 0 0 1 0 14M41 10a17 17 0 0 1 0 24"}]],
+    venus: [["circle",{"cx":"24","cy":"18","r":"10"}],["path",{"d":"M24 28v16M16 37h16"}]],
+    wind: [["path",{"d":"M6 18h22a5 5 0 1 0-5-5M6 27h30a5 5 0 1 1-5 5M6 36h16"}],["circle",{"cx":"38","cy":"14","r":"1.6"}],["circle",{"cx":"42","cy":"21","r":"1.6"}],["circle",{"cx":"35","cy":"22","r":"1.6"}]],
+    phone: [["rect",{"x":"13","y":"4","width":"22","height":"40","rx":"4"}],["path",{"d":"M13 12h22M13 36h22"}],["path",{"d":"M17 34V24h4v10M21 34V19h5v15M26 34V26h5v8"}]],
+    beacon: [["path",{"d":"M18 42l3-20h6l3 20zM15 42h18"}],["path",{"d":"M24 6v8M10 12l5 5M38 12l-5 5M6 24h6M36 24h6"}]],
+    scales: [["path",{"d":"M24 8v34M14 42h20M8 14h32"}],["path",{"d":"M8 14l-5 14a6 6 0 0 0 10 0zM40 14l-5 14a6 6 0 0 0 10 0z"}]],
+    loop: [["circle",{"cx":"24","cy":"24","r":"16","stroke-dasharray":"3 5"}],["circle",{"cx":"24","cy":"8","r":"3.5"}],["circle",{"cx":"40","cy":"24","r":"3.5"}],["circle",{"cx":"24","cy":"40","r":"3.5"}],["circle",{"cx":"8","cy":"24","r":"3.5"}],["circle",{"cx":"24","cy":"24","r":"5"}]]
+  };
+
+  /* Content comes from the Prologue's description of each chapter.
+     groups = chapters (or, for the Prologue, themes). words = [text, weight 1-5]. */
+  var STOPS = [
+    {
+      seg: '0', segLong: 'Prologue', name: 'Challenges', numeral: '0', hue: 14,
+      eyebrow: 'Prologue',
+      title: 'Why Indonesia needs social innovation',
+      summary: 'Poverty, learning gaps, uneven healthcare, disasters and a digital divide set the stage. Digital change brings new opportunity and new risk at the same time.',
+      common: [['Indonesia', 5]],
+      groups: [
+        { t: 'Poverty and inequality', icon: 'bars', words: [['poverty', 4], ['inequality', 4], ['10.72% rural', 2], ['6.60% urban', 2], ['provincial gaps', 2]] },
+        { t: 'Learning gaps', icon: 'book', words: [['PISA rank 70', 3], ['reading 359', 2], ['literacy', 3], ['digital literacy', 3], ['online safety', 2]] },
+        { t: 'Health access', icon: 'pulse', words: [['healthcare access', 4], ['life expectancy', 2], ['infectious disease', 2], ['noncommunicable disease', 1]] },
+        { t: 'Disasters and climate', icon: 'wave', words: [['floods', 3], ['earthquakes', 3], ['forest fires', 2], ['climate change', 3], ['deforestation', 2]] },
+        { t: 'Digital divide', icon: 'signal', words: [['digital divide', 5], ['misinformation', 3], ['data privacy', 2], ['hate speech', 1], ['digital addiction', 2], ['SMEs', 2], ['elderly and rural', 2]] },
+        { t: 'Exclusion and trust', icon: 'people', words: [['unemployed youth', 3], ['gender gap', 2], ['disability gap', 2], ['low public trust', 3], ['corruption', 2]] }
+      ]
+    },
+    {
+      seg: 'I', segLong: 'Part I', name: 'Platforms', numeral: 'I', hue: 215,
+      eyebrow: 'Part I \u00b7 chapters 1\u20134',
+      title: 'Digital Adaptation and Platform-Centric Social Innovation',
+      summary: 'Platforms work as socio-technical infrastructure: a map of the research field, online giving, a village learning from distant knowledge, and co-creation in Panggungharjo.',
+      common: [['digital platforms', 5], ['digital social innovation', 4], ['adaptation', 3]],
+      groups: [
+        { n: '1', t: 'DSI trends and research map', icon: 'network', words: [['bibliometric review', 3], ['493 publications', 2], ['eight clusters', 2], ['frugal innovation', 2], ['smart cities', 2], ['capacity building', 2], ['research directions', 2]] },
+        { n: '2', t: 'Kitabisa and digital philanthropy', icon: 'heart', words: [['Kitabisa.com', 4], ['crowdfunding', 4], ['digital philanthropy', 3], ['trust', 4], ['religious ethics', 2], ['cultural proximity', 2], ['mobile giving', 2], ['prayer groups', 2]] },
+        { n: '3', t: 'Kiarasari and distant knowledge', icon: 'sprout', words: [['Desa Kiarasari', 3], ['distant knowledge', 4], ['participatory action research', 3], ['smart farming', 2], ['citizen journalism', 2], ['local wisdom', 3], ['disaster mitigation', 2]] },
+        { n: '4', t: 'Panggungharjo co-creation', icon: 'venn', words: [['Panggungharjo', 3], ['co-creation', 4], ['stakeholder engagement', 4], ['power dynamics', 3], ['socio-cultural context', 2], ['rural DSI', 2]] }
+      ]
+    },
+    {
+      seg: 'II', segLong: 'Part II', name: 'Community', numeral: 'II', hue: 150,
+      eyebrow: 'Part II \u00b7 chapters 5\u20138',
+      title: 'Community-Driven Social Innovation',
+      summary: 'Local actors shape the tools themselves: tourist villages, Kampung Cyber, an urban village in Semarang and a digital farmer field school.',
+      common: [['community-driven', 5], ['co-creation', 4], ['grassroots', 3], ['community', 3]],
+      groups: [
+        { n: '5', t: 'Digital capital in tourist villages', icon: 'hut', words: [['digital capital', 4], ['tourist villages', 4], ['Taraju', 2], ['Gegesik Kulon', 2], ['Bantaragung', 2], ['ADWI awards', 2], ['quality of life', 3], ['isolation to destination', 2]] },
+        { n: '6', t: 'Kampung Cyber, Yogyakarta', icon: 'hex', words: [['Kampung Cyber', 4], ['hexa-helix', 4], ['government', 2], ['business', 2], ['academia', 2], ['NGOs', 2], ['media', 2], ['economic crisis', 2]] },
+        { n: '7', t: 'Urban village, Semarang', icon: 'city', words: [['urban village', 3], ['Semarang', 3], ['smart and livable', 3], ['creative economy', 3], ['mindset shift', 2]] },
+        { n: '8', t: 'Digital Farmer Field School', icon: 'field', words: [['Digital Farmer Field School', 4], ['living labs', 4], ['serious games', 3], ['farmers', 3], ['mountain regions', 2], ['political discontinuity', 3], ['institutional safeguards', 3]] }
+      ]
+    },
+    {
+      seg: 'III', segLong: 'Part III', name: 'Learning', numeral: 'III', hue: 45,
+      eyebrow: 'Part III \u00b7 chapters 9\u201311',
+      title: 'Digital Education and Learning Innovation',
+      summary: 'Teachers meet generative AI, school communities learn waste literacy in a living lab, and a digital model supports stunting prevention.',
+      common: [['learning innovation', 5], ['digital literacy', 4], ['co-creation', 3], ['multi-stakeholder', 3]],
+      groups: [
+        { n: '9', t: 'Teachers and generative AI', icon: 'chip', words: [['generative AI', 5], ['teachers', 4], ['personalized learning', 3], ['professional development', 3], ['AI ethics', 3], ['policy clarity', 2], ['infrastructure', 2]] },
+        { n: '10', t: 'Urban Virtual Living Lab', icon: 'bin', words: [['Urban Virtual Living Lab', 4], ['waste literacy', 4], ['Tangerang schools', 3], ['gamified learning', 3], ['environmental actors', 3], ['behavior change', 2]] },
+        { n: '11', t: 'DMAB and stunting prevention', icon: 'pulse', words: [['adolescent brides-to-be', 4], ['stunting prevention', 4], ['quizzes and forums', 2], ['online counseling', 2], ['youth-friendly health', 3], ['nutrition', 3], ['reproductive health', 2], ['mental well-being', 2], ['Malang', 2]] }
+      ]
+    },
+    {
+      seg: 'IV', segLong: 'Part IV', name: 'Well-being', numeral: 'IV', hue: 285,
+      eyebrow: 'Part IV \u00b7 chapters 12\u201315',
+      title: 'Technological Empowerment and Well-Being',
+      summary: 'Wayang goes online, Deaf drivers use ride-hailing apps, women activists build digital networks, and citizens measure the air they breathe.',
+      common: [['well-being', 5], ['empowerment', 5], ['agency', 3], ['inclusion', 3], ['resilience', 3]],
+      groups: [
+        { n: '12', t: "Ki Seno Nugroho's wayang", icon: 'gunungan', words: [['wayang', 4], ['Ki Seno Nugroho', 4], ['cultural innovation', 4], ['live streaming', 3], ['Climen shows', 2], ['YouTube', 2], ['TikTok', 2], ['audience engagement', 3], ['algorithmic control', 3], ['platform dependency', 3]] },
+        { n: '13', t: 'Deaf ride-hailing drivers', icon: 'pinwave', words: [['Deaf and hard of hearing', 4], ['ride-hailing', 4], ['autonomy', 3], ['public stigma', 2], ['inclusive labor', 3], ['disability unemployment', 3]] },
+        { n: '14', t: "Women's movement online", icon: 'venus', words: [["women's movement", 4], ['COVID-19', 2], ['Women, Peace and Security', 3], ['AMAN', 2], ['gender digital divide', 3], ['activism', 2]] },
+        { n: '15', t: 'Citizen air-quality sensing', icon: 'wind', words: [['citizen science', 4], ['IoT sensors', 3], ['air quality', 4], ['real-time monitoring', 3], ['environmental data', 3], ['mobile tools', 2]] }
+      ]
+    },
+    {
+      seg: 'V', segLong: 'Part V', name: 'Governance', numeral: 'V', hue: 190,
+      eyebrow: 'Part V \u00b7 chapters 16\u201318',
+      title: 'Governance and Public Sector Innovation',
+      summary: "Jakarta's JAKI app, catalytic leadership in Banyuwangi's villages, and a critique of techno-solutionism ask who really steers digital innovation.",
+      common: [['collaborative governance', 5], ['public sector innovation', 4], ['public trust', 3], ['co-creation', 3]],
+      groups: [
+        { n: '16', t: 'JAKI and mission-led policy', icon: 'phone', words: [['JAKI super app', 4], ['Jakarta', 3], ['mission-oriented policy', 4], ['top-down vs bottom-up', 3], ['citizen participation', 4], ['institutional politics', 3], ['digital literacy', 2]] },
+        { n: '17', t: 'Digital Catalytic Leadership', icon: 'beacon', words: [['Digital Catalytic Leadership', 5], ['Smart Kampung', 4], ['Banyuwangi', 3], ['political vision', 3], ['village governments', 3], ['cross-sector partnerships', 3], ['decentralization', 2]] },
+        { n: '18', t: 'Democratic politics of DSI', icon: 'scales', words: [['techno-solutionism', 4], ['re-politicization', 3], ['democratic politics', 4], ['co-optation', 2], ['structural injustice', 3], ['sociotechnical imaginaries', 3], ['ethics and power', 2]] }
+      ]
+    },
+    {
+      seg: 'VI', segLong: 'Part VI', name: 'Synthesis', numeral: 'VI', hue: 335,
+      eyebrow: 'Part VI \u00b7 chapter 19',
+      title: 'Digital Social Innovation in Context',
+      summary: 'A closing reflection pairs lessons from the Indonesian cases with a review of 131 global journal articles from 2021 to 2025.',
+      common: [['future directions', 5], ['digital social innovation', 5], ['societal well-being', 5], ['inclusive', 3], ['sustainable', 3], ['transformative', 3], ['equity', 3], ['trust', 3], ['participation', 3], ['co-creation', 3]],
+      echo: [['loop', '19', 84], ['heart', '2', 56], ['hex', '6', 56], ['chip', '9', 56], ['gunungan', '12', 56], ['phone', '16', 56]],
+      groups: [
+        { n: '19', t: 'Lessons from the Indonesian cases', words: [['local practices', 5], ['creative appropriation', 4], ['commercial tools', 3], ['community-led adaptation', 4], ['institutional support', 4], ['practice-based lessons', 3]] },
+        { n: '19', cont: true, t: 'Global review, 2021\u20132025', words: [['global shifts', 5], ['131 articles', 3], ['2021\u20132025', 3], ['five thematic clusters', 4], ['research trajectories', 3], ['bibliometric review', 2]] }
+      ]
+    }
+  ];
+
+  /* Titles and authors exactly as printed in the book's Contents. */
+  var CH = {
+    '1': ['Harnessing Digital Social Innovation for Transformative Impact: Trends and Future Research Directions', 'Chamindika Weerakoon, Trina Fizzanty, Eryadi Masli, and Jerome Donovan'],
+    '2': ['Between Platforms and Prayer Groups: Digital Philanthropy and Cultural Trust in Indonesian Kitabisa.com Online Crowdfunding', 'Amalia E. Maulana and Dewi Tamara'],
+    '3': ['Digital Solutions for Local Challenges: Acquiring and Applying Distant Knowledge', 'Syamsuddin Aziz'],
+    '4': ['The Dynamics of Stakeholder Engagement in the Co-creation of Digital Social Innovation in Panggungharjo Village', 'Nurul Jamila Hariani and Rifki Maulana Iqbal Taufik'],
+    '5': ['From Isolation to Destination: How Digital Capital Transforms Quality of Life in Tourist Village, Indonesia', 'Yoka Pramadi, Kasyfiyullah, Rusydan Fathy, and Grady Nagara'],
+    '6': ['Exploring Co-creation Dynamics from Kampung Cyber', 'Riri Kusumarani, Sari Andarwati Kunharyanto, and Pradika Wahyu Dwi Putra'],
+    '7': ['Digital Social Innovation as a Driver of Social Transformation in Urban Village Communities', 'Henny Warsilah'],
+    '8': ['Co-creation Dynamics in Digital Agricultural Social Innovation: Multi-Stakeholder Analysis of Digital Farmer Field School Development in Indonesia\u2019s Mountainous Regions', 'Uus Faizal Firdaussy, Sri Ningsih, Tatang Rusata, and Khaerun Nisa'],
+    '9': ['Transforming Education in the AI Era: Teachers\u2019 Perspectives in AI-Based Learning', 'Syahrul Ramadhan, E. Oos M. Anwas, Khofifa Najma Iftitah, and Hasan Albana'],
+    '10': ['How Does the Co-creation Dynamics Process of an Urban Virtual Living Lab (UVLL) Enhance Waste Management Literacy in Tangerang City School Communities?', 'Khaerun Nisa, St. Aflahah, A. M. Saifullah Aldeia, and Loes Witteveen'],
+    '11': ['Digitalization of Mentoring Adolescent Bride-to-be (DMAB): Prevention of Stunting Through Multi-Stakeholder Collaboration', 'Iswari Hariastuti, Ira Nurmala, Muthmainnah Muthmainnah, and Weny Lestari'],
+    '12': ['Dissecting Ki Seno Nugroho\u2019s Wayang Performance: Audience Engagement as Cultural Innovation', 'Ana Windarsih, Purwadi Purwadi, and Darmoko Darmoko'],
+    '13': ['Addressing Disability Unemployment Through Innovation: Deaf and Hard of Hearing Ride-Hailing Drivers in Jakarta', 'Shally Pristine'],
+    '14': ['The Women\u2019s Movement During the COVID-19 Pandemic: Governing Women\u2019s Issues Through Digital Spaces', 'Widjajanti M. Santoso and Sentiela Ocktaviana'],
+    '15': ['Citizen Science in Developing a Mobile Air Quality Monitoring Tool Using IoT: An Institutional Approach', 'Purwanto, S. Andy Cahyono, Hunggul Yudono Setyo Hadi Nugroho, and Ogi Setiawan'],
+    '16': ['A Mission Impossible? Exploring Digital Social Innovation Through a Mission-Led Digital Innovation in Jakarta Government', 'Hafiz Noer'],
+    '17': ['Digital Catalytic Leadership: Strategies for Accelerating Digital Transformation in Local Village Governments', 'Novy Setia Yunas'],
+    '18': ['Reclaiming Digital Innovation: Towards a Democratic Politics of Digital Social Innovation', 'Moch Zihad Islami and Rangga Kala Mahaswa'],
+    '19': ['Digital Social Innovation in Context: Local Practices, Global Shifts, and Future Directions', 'Chamindika Weerakoon, Ikbal Maulana, Trina Fizzanty, and Amalia E. Maulana']
+  };
+
+  var INTRO = 1800, GP = 2300;
+  var SIZES = [0, 13, 16, 20, 27, 37];
+  var BLOBS = ['46% 54% 52% 48% / 52% 44% 56% 48%', '58% 42% 46% 54% / 46% 56% 44% 54%', '50% 50% 40% 60% / 58% 42% 58% 42%', '42% 58% 56% 44% / 50% 50% 50% 50%'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function iconSvg(id) {
+    var s = svgEl('svg', { viewBox: '0 0 48 48', 'aria-hidden': 'true' });
+    ICONS[id].forEach(function (p) { s.appendChild(svgEl(p[0], p[1])); });
+    return s;
+  }
+  function mk(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  var show = $('show'), stage = $('stage'), layer = $('layer'), probe = $('probe'), numeral = $('numeral');
+  var panelEl = $('panel'), pbody = $('pbody'), pEyebrow = $('p-eyebrow'), pTitle = $('p-title'), pSum = $('p-sum'), pList = $('p-list');
+  var segsEl = $('segs'), bPlay = $('b-play'), icoPlay = $('ico-play');
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S = { i: 0, t: 0, g: -2, playing: !reduce, tok: 0 };
+  var nodes = new Map();
+
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+  function measure(text, size, cls) {
+    probe.className = 'nd w ' + cls;
+    probe.style.fontSize = size + 'px';
+    probe.textContent = text;
+    return [probe.offsetWidth, probe.offsetHeight];
+  }
+
+  function buildItems(stop) {
+    var words = new Map();
+    function add(text, w, tag, rank) {
+      var o = words.get(text);
+      if (!o) { o = { text: text, w: w, tags: new Set(), rank: rank }; words.set(text, o); }
+      o.w = Math.max(o.w, w); o.rank = Math.min(o.rank, rank); o.tags.add(tag);
+    }
+    stop.groups.forEach(function (g, gi) { g.words.forEach(function (p, k) { add(p[0], p[1], gi, k); }); });
+    (stop.common || []).forEach(function (p, k) { add(p[0], p[1], '*', k); });
+    var icons = [];
+    stop.groups.forEach(function (g, gi) { if (g.icon) icons.push({ id: g.icon, n: g.n, tags: new Set([gi]), size: 74 }); });
+    (stop.echo || []).forEach(function (e) { icons.push({ id: e[0], n: e[1], tags: new Set(['*']), size: e[2] || 56 }); });
+    var list = Array.from(words.values());
+    list.sort(function (a, b) { return (b.w - a.w) || (a.rank - b.rank); });
+    return { words: list, icons: icons };
+  }
+
+  function tryLayout(words, icons, W, H, sc, salt) {
+    var items = [];
+    words.forEach(function (o) {
+      var size = Math.max(11, SIZES[o.w] * sc);
+      var m = measure(o.text, size, 'w' + o.w);
+      var maxW = W * 0.84;
+      if (m[0] > maxW) { size = size * maxW / m[0]; m = measure(o.text, size, 'w' + o.w); }
+      items.push({ kind: 'w', key: 'w:' + o.text, o: o, size: size, w: m[0], h: m[1] });
+    });
+    icons.forEach(function (ic) {
+      var s = Math.max(46, ic.size * Math.max(.8, sc));
+      var b = s * 1.24;
+      items.push({ kind: 'i', key: 'i:' + ic.id, ic: ic, size: s, w: b, h: b });
+    });
+    items.sort(function (a, b) { return b.w * b.h - a.w * a.h; });
+    var placed = [], margin = 12, pad = 9;
+    var ar = Math.min(1.8, Math.max(.75, W / H));
+    for (var n = 0; n < items.length; n++) {
+      var it = items[n];
+      var st = ((hash(it.key) + salt * 97) % 628) / 100;
+      var ok = false;
+      for (var k = 0; k < 1600; k++) {
+        var th = k * 0.22, r = 3.2 * th;
+        var x = W / 2 + Math.cos(st + th) * r * ar;
+        var y = H / 2 + Math.sin(st + th) * r;
+        if (x - it.w / 2 < margin || x + it.w / 2 > W - margin || y - it.h / 2 < margin || y + it.h / 2 > H - margin) {
+          if (r > Math.max(W, H) * 1.2) break;
+          continue;
+        }
+        var hit = false;
+        for (var p = 0; p < placed.length; p++) {
+          var q = placed[p];
+          if (Math.abs(x - q.x) < (it.w + q.w) / 2 + pad && Math.abs(y - q.y) < (it.h + q.h) / 2 + pad * 0.5) { hit = true; break; }
+        }
+        if (!hit) { it.x = x; it.y = y; placed.push(it); ok = true; break; }
+      }
+      if (!ok) return null;
+    }
+    return items;
+  }
+
+  function plan(stop, salt) {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var base = Math.max(.62, Math.min(1.12, W / 860));
+    var b = buildItems(stop);
+    var words = b.words, icons = b.icons;
+    var scales = [1, .93, .86, .79, .72];
+    var drop = 0;
+    for (var guard = 0; guard < 24; guard++) {
+      var list = words.slice(0, Math.max(6, words.length - drop));
+      for (var s = 0; s < scales.length; s++) {
+        var res = tryLayout(list, icons, W, H, base * scales[s], salt);
+        if (res) return res;
+      }
+      drop += 2;
+    }
+    return tryLayout(words.slice(0, 6), icons, W, H, base * .6, salt) || [];
+  }
+
+  function makeNode(it) {
+    var el = document.createElement('div');
+    el.className = 'nd';
+    if (it.kind === 'i') {
+      el.classList.add('ic');
+      el.appendChild(iconSvg(it.ic.id));
+      el.appendChild(mk('i', 'b'));
+      el.style.setProperty('--r', BLOBS[hash(it.ic.id) % BLOBS.length]);
+    } else {
+      el.classList.add('w');
+      el.textContent = it.o.text;
+    }
+    return el;
+  }
+
+  function apply(stop, items, instant) {
+    var keep = new Set(items.map(function (i) { return i.key; }));
+    nodes.forEach(function (el, k) {
+      if (!keep.has(k)) {
+        el.classList.add('gone');
+        nodes.delete(k);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1500);
+      }
+    });
+    var fresh = [];
+    items.forEach(function (it, idx) {
+      var el = nodes.get(it.key);
+      if (!el) {
+        el = makeNode(it);
+        nodes.set(it.key, el);
+        if (!instant) { el.classList.add('pre'); fresh.push(el); }
+        layer.appendChild(el);
+      }
+      el.style.setProperty('--nh', stop.hue);
+      el.style.transitionDelay = ((idx % 10) * 0.035) + 's';
+      el.style.translate = it.x.toFixed(1) + 'px ' + it.y.toFixed(1) + 'px';
+      if (it.kind === 'w') {
+        el.classList.remove('w1', 'w2', 'w3', 'w4', 'w5');
+        el.classList.add('w' + it.o.w);
+        el.style.fontSize = it.size.toFixed(1) + 'px';
+        el._tags = it.o.tags;
+      } else {
+        el.style.width = el.style.height = it.size.toFixed(1) + 'px';
+        var b = el.querySelector('.b');
+        b.textContent = it.ic.n || '';
+        b.hidden = !it.ic.n;
+        el._tags = it.ic.tags;
+      }
+    });
+    if (fresh.length) {
+      void layer.offsetWidth;
+      requestAnimationFrame(function () { fresh.forEach(function (el) { el.classList.remove('pre'); }); });
+    }
+  }
+
+  function setActive(g) {
+    nodes.forEach(function (el) {
+      var tg = el._tags;
+      if (!tg) return;
+      var always = tg.has('*');
+      var hot = g >= 0 && tg.has(g) && !always;
+      var dim = g >= 0 && !tg.has(g) && !always;
+      el.classList.toggle('dim', dim);
+      if (el.classList.contains('ic')) { el.classList.toggle('act', hot); el.classList.remove('hot'); }
+      else el.classList.toggle('hot', hot);
+    });
+    var btns = pList.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = i === g;
+      btns[i].classList.toggle('on', on);
+      if (on) {
+        btns[i].setAttribute('aria-current', 'true');
+        if (panelEl.scrollHeight > panelEl.clientHeight + 4) {
+          panelEl.scrollTo({ top: Math.max(0, btns[i].offsetTop - 150), behavior: reduce ? 'auto' : 'smooth' });
+        }
+      } else btns[i].removeAttribute('aria-current');
+    }
+  }
+
+  function renderPanel(stop) {
+    pEyebrow.textContent = stop.eyebrow;
+    pTitle.textContent = stop.title;
+    pSum.textContent = stop.summary;
+    pList.innerHTML = '';
+    stop.groups.forEach(function (g, gi) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      var info = g.n && !g.cont ? CH[g.n] : null;
+      var n = document.createElement('span'); n.className = 'num'; n.textContent = g.cont ? '+' : (g.n || '\u00b7');
+      var ct = document.createElement('span'); ct.className = 'ct';
+      var t = document.createElement('b'); t.textContent = info ? info[0] : g.t;
+      ct.appendChild(t);
+      if (info) {
+        var a = document.createElement('i'); a.textContent = info[1]; ct.appendChild(a);
+        if (g.n === '19') { var s = document.createElement('small'); s.textContent = g.t; ct.appendChild(s); }
+      }
+      if (g.cont) li.className = 'sub';
+      b.appendChild(n); b.appendChild(ct);
+      b.addEventListener('click', function () { S.t = INTRO + GP * gi + 80; });
+      li.appendChild(b); pList.appendChild(li);
+    });
+    panelEl.scrollTop = 0;
+  }
+
+  function buildSegs() {
+    STOPS.forEach(function (st, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'seg';
+      b.style.setProperty('--sh', st.hue);
+      b.setAttribute('aria-label', 'Go to ' + st.segLong + ', ' + st.name);
+      var bar = mk('span', 'bar'); bar.appendChild(mk('i'));
+      var lb = mk('span', 'lb'); lb.appendChild(mk('span', 's', st.seg)); lb.appendChild(mk('span', 'l', st.segLong));
+      b.appendChild(bar); b.appendChild(lb); b.appendChild(mk('span', 'nm', st.name));
+      b.addEventListener('click', function () { go(i); });
+      segsEl.appendChild(b);
+    });
+  }
+  var segBtns, segBars;
+
+  function updatePlayIcon() {
+    while (icoPlay.firstChild) icoPlay.removeChild(icoPlay.firstChild);
+    icoPlay.appendChild(svgEl('path', { d: S.playing ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M3 1.5v13L14 8z' }));
+    bPlay.setAttribute('aria-label', S.playing ? 'Pause' : 'Play');
+  }
+
+  function go(i, instant) {
+    i = (i + STOPS.length) % STOPS.length;
+    var stop = STOPS[i];
+    S.i = i; S.t = 0; S.g = -2; S.tok++;
+    var tok = S.tok;
+    show.style.setProperty('--ph', stop.hue);
+    stage.setAttribute('aria-label', 'Animated cloud of words and icons for ' + stop.segLong + ': ' + stop.title);
+
+    if (instant) { numeral.textContent = stop.numeral; renderPanel(stop); }
+    else {
+      numeral.classList.add('swap'); pbody.classList.add('swap');
+      setTimeout(function () {
+        if (tok !== S.tok) return;
+        numeral.textContent = stop.numeral; renderPanel(stop);
+        numeral.classList.remove('swap'); pbody.classList.remove('swap');
+        setActive(S.g);
+      }, 260);
+    }
+
+    if (instant) stage.classList.add('nt');
+    apply(stop, plan(stop, i), instant);
+    if (instant) { void layer.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('nt'); }); }); }
+
+    segBtns.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(100, now - last); last = now;
+    if (S.playing) S.t += dt;
+    var stop = STOPS[S.i];
+    var total = INTRO + GP * stop.groups.length;
+    if (S.t >= total) { go(S.i + 1); total = INTRO + GP * STOPS[S.i].groups.length; }
+    var g = S.t < INTRO ? -1 : Math.min(stop.groups.length - 1, Math.floor((S.t - INTRO) / GP));
+    if (g !== S.g) { S.g = g; setActive(g); }
+    for (var j = 0; j < segBars.length; j++) {
+      var v = j < S.i ? 1 : (j === S.i ? Math.min(1, S.t / total) : 0);
+      segBars[j].style.transform = 'scaleX(' + v.toFixed(4) + ')';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var resizeTimer = null, firstRO = true;
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (firstRO) { firstRO = false; return; }
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (!nodes.size) return;
+        apply(STOPS[S.i], plan(STOPS[S.i], S.i), false);
+        setActive(S.g);
+      }, 180);
+    }).observe(stage);
+  }
+
+  $('b-prev').addEventListener('click', function () { go(S.i - 1); });
+  $('b-next').addEventListener('click', function () { go(S.i + 1); });
+  bPlay.addEventListener('click', function () { S.playing = !S.playing; updatePlayIcon(); });
+  document.addEventListener('keydown', function (e) {
+    if (!$('dsi-root').contains(e.target)) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (e.key === 'ArrowRight') go(S.i + 1);
+    else if (e.key === 'ArrowLeft') go(S.i - 1);
+    else if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); S.playing = !S.playing; updatePlayIcon(); }
+  });
+
+  buildSegs();
+  segBtns = Array.prototype.slice.call(segsEl.querySelectorAll('.seg'));
+  segBars = segBtns.map(function (b) { return b.querySelector('.bar i'); });
+  updatePlayIcon();
+  renderPanel(STOPS[0]);
+
+  var fontsReady = Promise.race([
+    (document.fonts && document.fonts.load ? Promise.all([
+      document.fonts.load('400 16px "Bricolage Grotesque"'),
+      document.fonts.load('700 16px "Bricolage Grotesque"')
+    ]).then(function () { return document.fonts.ready; }) : Promise.resolve()),
+    new Promise(function (r) { setTimeout(r, 1600); })
+  ]);
+  fontsReady.then(function () {
+    go(0, true);
+    last = performance.now();
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</div>
